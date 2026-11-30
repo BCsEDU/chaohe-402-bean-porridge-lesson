@@ -612,7 +612,67 @@
     }
     .bottom-tip strong { color: var(--crimson); }
 
-    /* 成語雙欄補充頁（Slide 13） */
+    /* 成語總覽頁 */
+    .idiom-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .idiom-nav-card {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .idiom-nav-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--crimson);
+      box-shadow: 0 10px 24px rgba(159, 44, 44, 0.1);
+    }
+    .idiom-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .idiom-nav-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .idiom-nav-char {
+      font-size: 16px;
+      font-weight: 900;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1.5px solid var(--crimson-border);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .idiom-nav-def {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .idiom-nav-hook {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    /* 成語雙欄補充頁 */
     .idiom-pair-grid {
       flex: 1;
       min-height: 0;
@@ -926,7 +986,7 @@
         <div class="cover-main">
           <div>
             <h1 class="cover-title">《<span>豆粥</span>婆婆》</h1>
-            <p class="cover-sub">15 個生字・33 個詞例解釋 × 4 則成語補充</p>
+            <p class="cover-sub">15 個生字・33 個詞例解釋 × 4 則成語故事</p>
           </div>
           <div class="cover-tip-box">
             <div class="cover-tip-title">👩‍🏫 教師投影操作小技巧</div>
@@ -956,9 +1016,9 @@
             <div class="roadmap-text">共 2 生字、6 詞例（漆黑、油漆、漆牆、黏土、黏貼、黏人）</div>
           </button>
           <button type="button" class="roadmap-card" onclick="goToSlide(10)">
-            <div class="roadmap-num">生字詞例（四）｜Slides 11–15</div>
+            <div class="roadmap-num">生字詞例（四）｜Slides 11–17</div>
             <div class="roadmap-title">痛・拚＋成語故事</div>
-            <div class="roadmap-text">共 2 生字、5 詞例（牙痛、痛改前非、拚命＋痛定思痛、陽奉陰違）</div>
+            <div class="roadmap-text">痛、拚詞例＋嘔心瀝血、臥薪嘗膽、痛定思痛、陽奉陰違</div>
           </button>
         </div>
       </section>
@@ -972,7 +1032,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">2 / 15</span>
+            <span class="slide-page-badge">2 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">婆</span> 詞例解釋（點選卡片可聚焦）</h2>
@@ -1049,7 +1109,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">3 / 15</span>
+            <span class="slide-page-badge">3 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">頰・哀</span> 詞例解釋</h2>
@@ -1119,7 +1179,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">4 / 15</span>
+            <span class="slide-page-badge">4 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">陰</span> 詞例解釋（4 個常用義項）</h2>
@@ -1209,7 +1269,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">5 / 15</span>
+            <span class="slide-page-badge">5 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">血</span> 詞例解釋（4 個常用義項）</h2>
@@ -1299,7 +1359,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">6 / 15</span>
+            <span class="slide-page-badge">6 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">嘗・蓆</span> 詞例解釋</h2>
@@ -1376,7 +1436,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">7 / 15</span>
+            <span class="slide-page-badge">7 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">栗・蟹</span> 詞例解釋</h2>
@@ -1432,7 +1492,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">8 / 15</span>
+            <span class="slide-page-badge">8 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">橫・缸</span> 詞例解釋</h2>
@@ -1505,7 +1565,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">9 / 15</span>
+            <span class="slide-page-badge">9 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">漆</span> 詞例解釋</h2>
@@ -1581,7 +1641,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">10 / 15</span>
+            <span class="slide-page-badge">10 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">黏</span> 詞例解釋</h2>
@@ -1651,7 +1711,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">11 / 15</span>
+            <span class="slide-page-badge">11 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">痛</span> 詞例解釋</h2>
@@ -1708,7 +1768,6 @@
               <div class="wc-body">
                 <div class="wc-def">
                   澈底改正以往的過錯。
-                  <span class="sub-note">（第 13 頁有「痛改前非」成語出處與用法解析！）</span>
                 </div>
                 <div class="wc-ex"><span class="ex-tag">例</span>三年的牢獄之苦使他痛改前非，重新做人。</div>
               </div>
@@ -1727,7 +1786,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">12 / 15</span>
+            <span class="slide-page-badge">12 / 17</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">拚</span> 詞例解釋</h2>
@@ -1774,72 +1833,203 @@
         </div>
       </section>
 
-      <!-- Slide 13：成語焦點補充（痛改前非・你死我活） -->
-      <section class="slide" data-title="13｜成語焦點：痛改前非・你死我活">
+      <!-- Slide 13：用生字學成語總覽 -->
+      <section class="slide" data-title="13｜用生字學成語總覽">
         <div class="slide-top">
           <div class="top-left">
-            <span class="slide-kicker gold">🏮 成語焦點補充 ①</span>
-            <span class="page-ref-pill">本課詞例成語出處</span>
+            <span class="slide-kicker gold">🏮 用生字學成語</span>
+            <span class="page-ref-pill">第十一課四大成語</span>
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">13 / 15</span>
+            <span class="slide-page-badge">13 / 17</span>
           </div>
         </div>
-        <h2 class="slide-h2">本課成語焦點：詞義拆解與典籍出處</h2>
+        <h2 class="slide-h2">用生字學成語總覽（點選直接跳轉）</h2>
         <div class="slide-body">
-          <div class="idiom-pair-grid">
-            <article class="idiom-focus-card" onclick="toggleSpotlight(this)">
+          <div class="idiom-overview-grid">
+            <button type="button" class="idiom-nav-card" onclick="goToSlide(13)">
+              <div class="idiom-nav-top">
+                <span class="idiom-nav-title">1. 嘔心瀝血</span>
+                <span class="idiom-nav-char">生字：血</span>
+              </div>
+              <div class="idiom-nav-def">比喻費盡心血，用盡心思。</div>
+              <div class="idiom-nav-hook">✨ 故事關鍵字：唐代詩人李賀騎驢背破袋找靈感，母親嘆「要把心吐出來」</div>
+            </button>
+
+            <button type="button" class="idiom-nav-card" onclick="goToSlide(14)">
+              <div class="idiom-nav-top">
+                <span class="idiom-nav-title">2. 臥薪嘗膽</span>
+                <span class="idiom-nav-char">生字：嘗</span>
+              </div>
+              <div class="idiom-nav-def">比喻刻苦自勵，發奮圖強。</div>
+              <div class="idiom-nav-hook">✨ 故事關鍵字：越王句踐睡柴草、舔苦膽，不忘戰敗屈辱終雪恥</div>
+            </button>
+
+            <button type="button" class="idiom-nav-card" onclick="goToSlide(15)">
+              <div class="idiom-nav-top">
+                <span class="idiom-nav-title">3. 痛定思痛</span>
+                <span class="idiom-nav-char">生字：痛</span>
+              </div>
+              <div class="idiom-nav-def">事後追憶痛苦，記取教訓、警惕未來。</div>
+              <div class="idiom-nav-hook">✨ 故事關鍵字：唐代韓愈寫信追憶在京城八九年求人度日的辛酸歲月</div>
+            </button>
+
+            <button type="button" class="idiom-nav-card" onclick="goToSlide(16)">
+              <div class="idiom-nav-top">
+                <span class="idiom-nav-title">4. 陽奉陰違</span>
+                <span class="idiom-nav-char">生字：陰</span>
+              </div>
+              <div class="idiom-nav-def">表面上裝做遵守奉行，私底下卻違反而不照辦。</div>
+              <div class="idiom-nav-hook">✨ 故事關鍵字：明代范景文上疏整頓吏治，嚴懲官吏表面聽話暗中違法</div>
+            </button>
+          </div>
+          <div class="bottom-tip">💡 點選任一張成語卡即可跳轉看完整由來故事；按 <strong>C</strong> 鍵可切換抄寫專注模式。</div>
+        </div>
+      </section>
+
+      <!-- Slide 14：成語① 嘔心瀝血 -->
+      <section class="slide" data-title="14｜成語① 嘔心瀝血">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker gold">🏮 成語故事 ①</span>
+            <span class="page-ref-pill">生字「血」</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">14 / 17</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="idiom-layout">
+            <div class="idiom-left">
               <div class="idiom-hero">
-                <div class="zy-inject" data-word="痛改前非" data-zy="ㄊㄨㄥˋ ㄍㄞˇ ㄑㄧㄢˊ ㄈㄟ"></div>
+                <div class="zy-inject" data-word="嘔心瀝血" data-zy="ㄡˇ ㄒㄧㄣ ㄌㄧˋ ㄒㄧㄝˇ"></div>
                 <div class="idiom-source-line">✅ 教育部《國語辭典簡編本》／《成語典》收錄</div>
               </div>
               <div class="idiom-def-box">
                 <span class="idiom-box-label">簡編本解釋</span>
-                <div class="idiom-def-text">澈底改正以往的過錯。</div>
+                <div class="idiom-def-text">比喻費盡心血，用盡心思。</div>
               </div>
-              <div class="idiom-origin-box idiom-extra-row">
-                <span class="idiom-box-label crimson">拆字與典籍出處</span><br>
-                ・「<strong>痛</strong>」＝澈底、「<strong>改</strong>」＝改正、「<strong>前非</strong>」＝以前的過錯。<br>
-                ・見宋代《大宋宣和遺事》及清代小說《鏡花緣》：「只要痛改前非，一心向善，雲的顏色也就隨心變換。」（亦作「痛滌前非」）
+              <div class="idiom-sent-box idiom-extra-row">
+                <span class="idiom-box-label crimson">簡編本例句</span><br>
+                這些書都是作者<strong>嘔心瀝血</strong>的成果，絕不容許不肖商人盜版牟利。
               </div>
               <div class="idiom-tip-mini idiom-extra-row">
-                ✏️ <strong>近反義詞：</strong>近義詞「改過自新」「洗心革面」；反義詞「執迷不悟」「死不悔改」。
+                ✏️ <strong>近義與字音：</strong>近義詞「費盡心思」「煞費苦心」；「血」讀 <strong>ㄒㄧㄝˇ</strong>。
               </div>
-            </article>
+            </div>
 
-            <article class="idiom-focus-card gold-theme" onclick="toggleSpotlight(this)">
-              <div class="idiom-hero">
-                <div class="zy-inject" data-word="你死我活" data-zy="ㄋㄧˇ ㄙˇ ㄨㄛˇ ㄏㄨㄛˊ"></div>
-                <div class="idiom-source-line">✅ 教育部《國語辭典簡編本》／《成語典》收錄（課本詞例：拚個你死我活）</div>
+            <div class="idiom-right">
+              <div class="story-header">
+                <span class="story-title">📖 成語由來：李賀騎驢「嘔心」作詩</span>
+                <span class="story-origin-tag">典出《文心雕龍》／《李賀小傳》</span>
               </div>
-              <div class="idiom-def-box">
-                <span class="idiom-box-label teal">簡編本解釋</span>
-                <div class="idiom-def-text">形容爭鬥得非常激烈。</div>
+              <div class="story-steps">
+                <div class="story-step">
+                  <div class="story-step-num">1</div>
+                  <div>
+                    <div class="story-step-head">騎驢背袋找靈感</div>
+                    <div class="story-step-text">唐代詩人<strong>李賀</strong>天天騎著驢子帶僕人出遊，背上一個破舊布袋，一想到好詩句就立刻寫進紙條丟進袋裡。</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">2</div>
+                  <div>
+                    <div class="story-step-head">母親心疼嘆「嘔心」</div>
+                    <div class="story-step-text">每天晚上回家袋子總塞滿紙片，他又繼續熬夜修改；母親看了心疼地說：「這孩子大概要把心都吐出來才肯停吧！」</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">3</div>
+                  <div>
+                    <div class="story-step-head">「嘔心」＋「瀝血」</div>
+                    <div class="story-step-text">南朝梁劉勰用「嘔心」形容寫作苦思，梁元帝用「瀝血」比喻用盡心血；合用成「<strong>嘔心瀝血</strong>」，形容費盡全部心力！</div>
+                  </div>
+                </div>
               </div>
-              <div class="idiom-origin-box idiom-extra-row">
-                <span class="idiom-box-label crimson">出處場景</span><br>
-                ・出自元代雜劇《度柳翠》及古典小說《水滸傳》第四九回，描寫雙方劍拔弩張、互不相讓的對峙畫面：「既是伯伯不肯，我們今日先和伯伯拼個你死我活！」
-              </div>
-              <div class="idiom-tip-mini idiom-extra-row">
-                ✏️ <strong>寫作提醒：</strong>用來形容比賽或衝突極為激烈（如「雙方拚個你死我活」），注意「拚」要寫作「手＋卞」（ㄆㄢˋ）。
-              </div>
-            </article>
+              <div class="story-moral">💡 拆字秒懂：「嘔心」＝把心吐出來；「瀝血」＝把血滴盡，形容極度用心努力！</div>
+            </div>
           </div>
-          <div class="bottom-tip" style="cursor:pointer;" onclick="goToSlide(13)">💡 接著看第 14–15 頁成語故事：點我前往<strong>「痛定思痛」「陽奉陰違」</strong>➔</div>
         </div>
       </section>
 
-      <!-- Slide 14：成語故事 痛定思痛 -->
-      <section class="slide" data-title="14｜成語故事：痛定思痛">
+      <!-- Slide 15：成語② 臥薪嘗膽 -->
+      <section class="slide" data-title="15｜成語② 臥薪嘗膽">
         <div class="slide-top">
           <div class="top-left">
-            <span class="slide-kicker gold">🏮 成語故事補充 ②</span>
+            <span class="slide-kicker gold">🏮 成語故事 ②</span>
+            <span class="page-ref-pill">生字「嘗」</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">15 / 17</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="idiom-layout">
+            <div class="idiom-left">
+              <div class="idiom-hero">
+                <div class="zy-inject" data-word="臥薪嘗膽" data-zy="ㄨㄛˋ ㄒㄧㄣ ㄔㄤˊ ㄉㄢˇ"></div>
+                <div class="idiom-source-line">✅ 教育部《國語辭典簡編本》／《成語典》收錄</div>
+              </div>
+              <div class="idiom-def-box">
+                <span class="idiom-box-label teal">簡編本解釋</span>
+                <div class="idiom-def-text">越王句踐戰敗後以柴草臥鋪，並經常舔嘗苦膽，以時時警惕自己不忘所受苦難的故事。後用以比喻刻苦自勵。</div>
+              </div>
+              <div class="idiom-sent-box idiom-extra-row">
+                <span class="idiom-box-label crimson">簡編本例句</span><br>
+                自從生意經營失敗後，他<strong>臥薪嘗膽</strong>，立志東山再起。
+              </div>
+              <div class="idiom-tip-mini idiom-extra-row">
+                ✏️ <strong>近反義詞：</strong>近義詞「發奮圖強」；反義詞「苟且偷生」「醉生夢死」。
+              </div>
+            </div>
+
+            <div class="idiom-right">
+              <div class="story-header">
+                <span class="story-title">📖 成語故事：越王句踐雪恥復國</span>
+                <span class="story-origin-tag">典出《史記．越王句踐世家》</span>
+              </div>
+              <div class="story-steps">
+                <div class="story-step">
+                  <div class="story-step-num">1</div>
+                  <div>
+                    <div class="story-step-head">戰敗受困會稽</div>
+                    <div class="story-step-text">春秋末年，越王<strong>句踐</strong>被吳王夫差打敗，困在會稽山，歷經許多屈辱與努力才得以回到越國。</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">2</div>
+                  <div>
+                    <div class="story-step-head">睡柴草、舔苦膽</div>
+                    <div class="story-step-text">回國後他不願享受安逸，晚上直接睡在粗糙的柴薪上，還在座位上方掛了一顆苦膽，坐著、睡前、吃飯前都要舔一舔。</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">3</div>
+                  <div>
+                    <div class="story-step-head">刻苦自勵終雪恥</div>
+                    <div class="story-step-text">藉著苦味提醒自己絕不忘記戰敗的恥辱，句踐發奮治理國家，最後終於打敗吳國、復興越國！</div>
+                  </div>
+                </div>
+              </div>
+              <div class="story-moral">💡 拆字秒懂：「臥薪」＝睡在柴草上；「嘗膽」＝舔嘗苦膽，提醒自己吃苦努力！</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 16：成語③ 痛定思痛 -->
+      <section class="slide" data-title="16｜成語③ 痛定思痛">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker gold">🏮 成語故事 ③</span>
             <span class="page-ref-pill">生字「痛」</span>
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">14 / 15</span>
+            <span class="slide-page-badge">16 / 17</span>
           </div>
         </div>
         <div class="slide-body">
@@ -1896,16 +2086,16 @@
         </div>
       </section>
 
-      <!-- Slide 15：成語故事 陽奉陰違 -->
-      <section class="slide" data-title="15｜成語故事：陽奉陰違">
+      <!-- Slide 17：成語④ 陽奉陰違 -->
+      <section class="slide" data-title="17｜成語④ 陽奉陰違">
         <div class="slide-top">
           <div class="top-left">
-            <span class="slide-kicker gold">🏮 成語故事補充 ③</span>
+            <span class="slide-kicker gold">🏮 成語故事 ④</span>
             <span class="page-ref-pill">生字「陰」</span>
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">15 / 15</span>
+            <span class="slide-page-badge">17 / 17</span>
           </div>
         </div>
         <div class="slide-body">
