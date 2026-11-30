@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>課堂投影簡報｜第十一課《豆粥婆婆》詞例解釋與成語補充</title>
+  <style>
+    :root {
+      --bg-dark: #1a1414;
+      --paper: #fcfaf5;
+      --surface: #ffffff;
+      --ink: #1e1b18;
+      --muted: #57534e;
+      --border: #e7dfd3;
+      --crimson: #9f2c2c;
+      --crimson-soft: #fdf2f2;
+      --crimson-border: #f5c6c6;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* 16:9 投影舞台 */
+    .stage-viewport {
+      position: fixed;
+      inset: 0 0 58px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .deck-frame {
+      width: 1280px;
+      height: 720px;
+      background: var(--paper);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      position: relative;
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      padding: 26px 42px 24px;
+      flex-direction: column;
+      position: relative;
+      background: var(--paper);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.18s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.5; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 頂部列 */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    .slide-kicker.teal { background: var(--teal); }
+    .slide-kicker.gold { background: var(--gold); }
+    .slide-kicker.indigo { background: var(--indigo); }
+
+    .page-ref-pill {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-pill {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1.5px solid var(--teal-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+    body.copy-mode .mode-pill { display: inline-flex; }
+
+    .slide-page-badge {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #ece6dc;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    /* 主標題 */
+    h2.slide-h2 {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.22;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .char-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 2px solid var(--crimson-border);
+      border-radius: 10px;
+      padding: 2px 12px;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 14px;
+    }
+
+    /* 封面頁 */
+    .cover-slide {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(245, 198, 198, 0.65) 0%, transparent 38%),
+        radial-gradient(circle at 10% 88%, rgba(254, 243, 199, 0.85) 0%, transparent 40%),
+        linear-gradient(135deg, #fffdf9 0%, #fef6ec 55%, #fdf2f2 100%);
+      justify-content: space-between;
+      padding: 44px 56px;
+    }
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 21px;
+      font-weight: 900;
+      padding: 8px 22px;
+      border-radius: 999px;
+      width: fit-content;
+      box-shadow: 0 6px 18px rgba(159, 44, 44, 0.22);
+    }
+    .cover-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .cover-title {
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .cover-title span { color: var(--crimson); }
+    .cover-sub {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 14px;
+    }
+    .cover-tip-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2.5px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 20px 26px;
+      width: 390px;
+      flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(180, 83, 9, 0.08);
+    }
+    .cover-tip-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .cover-tip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .cover-roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .roadmap-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+      font-family: inherit;
+    }
+    .roadmap-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--crimson);
+      box-shadow: 0 10px 24px rgba(159, 44, 44, 0.12);
+    }
+    .roadmap-num {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+    .roadmap-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .roadmap-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* 詞例網格佈局 */
+    .cards-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .cards-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid.rows-2 { grid-template-rows: repeat(2, 1fr); }
+
+    /* 單個詞例卡片 */
+    .word-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(30, 27, 24, 0.05);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .word-card:hover {
+      border-color: #d6c8b4;
+    }
+    .word-card.spotlight {
+      border-color: #d97706;
+      border-width: 3.5px;
+      background: #fffdf5;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18), 0 12px 28px rgba(180, 83, 9, 0.14);
+    }
+
+    .wc-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 2px dashed #efe8dc;
+      padding-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .wc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .wc-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wc-char-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .src-badge {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .src-badge.concised {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1.5px solid var(--teal-border);
+    }
+    .src-badge.char-ref {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1.5px solid var(--gold-border);
+    }
+    .src-badge.idiom-ref {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1.5px solid var(--indigo-border);
+    }
+
+    .book-sense {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #f5f0e8;
+      padding: 3px 9px;
+      border-radius: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    /* 統一橫書單行詞例＋字右直式注音 */
+    .zy-word-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .zy-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .zy-han {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    .zy-bopo {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      font-family: "Bopomofo", "PingFang TC", "Noto Sans TC", sans-serif;
+      color: var(--crimson);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .zy-bopo.has-dot {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .zy-dot {
+      font-size: 11px;
+      line-height: 0.7;
+      margin-bottom: 1px;
+    }
+    .zy-syms {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      line-height: 1.02;
+    }
+    .zy-tone {
+      font-size: 14px;
+      align-self: flex-end;
+      margin-bottom: 1px;
+    }
+    .zy-punct {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .cards-grid.rows-2 .zy-han {
+      font-size: 34px;
+    }
+    .cards-grid.rows-2 .zy-syms {
+      font-size: 12px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-han {
+      font-size: 44px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-syms {
+      font-size: 14px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-tone {
+      font-size: 16px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-word-row {
+      gap: 12px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-word-row.long-6 {
+      gap: 6px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-word-row.long-6 .zy-han {
+      font-size: 38px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-word-row.long-6 .zy-syms {
+      font-size: 13px;
+    }
+    .cards-grid.cols-2:not(.rows-2) .zy-word-row.long-6 .zy-tone {
+      font-size: 14.5px;
+    }
+
+    .wc-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 6px;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .wc-def {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.46;
+    }
+    .cards-grid.cols-2:not(.rows-2) .wc-def {
+      font-size: 26px;
+      line-height: 1.5;
+    }
+    .cards-grid.rows-2 .word-card {
+      padding: 12px 18px;
+      gap: 4px;
+    }
+    .cards-grid.rows-2 .wc-head {
+      padding-bottom: 6px;
+      gap: 4px;
+    }
+    .cards-grid.rows-2 .wc-body {
+      padding-top: 2px;
+      gap: 5px;
+    }
+    .cards-grid.rows-2 .wc-def {
+      font-size: 21px;
+      line-height: 1.38;
+    }
+    .cards-grid.rows-2 .wc-def .sub-note {
+      font-size: 14.5px;
+      line-height: 1.32;
+      margin-top: 2px;
+    }
+    .cards-grid.rows-2 .wc-ex {
+      padding: 5px 10px;
+      font-size: 15.5px;
+      line-height: 1.35;
+    }
+    .wc-def .sense-num {
+      display: inline-block;
+      min-width: 24px;
+      color: var(--crimson);
+      font-weight: 900;
+    }
+    .wc-def .sub-note {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #4338ca;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .wc-ex {
+      background: #f8f5ef;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #3f3a34;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+    .wc-ex .ex-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    /* 抄寫專注模式：隱藏例句、出處說明與補充標籤，放大核心解釋 */
+    body.copy-mode .wc-ex,
+    body.copy-mode .book-sense,
+    body.copy-mode .sub-note,
+    body.copy-mode .idiom-extra-row {
+      display: none !important;
+    }
+    body.copy-mode .wc-def {
+      font-size: 27px !important;
+      line-height: 1.52 !important;
+    }
+    body.copy-mode .cards-grid.cols-2:not(.rows-2) .wc-def {
+      font-size: 32px !important;
+      line-height: 1.56 !important;
+    }
+    body.copy-mode .cards-grid.rows-2 .wc-def {
+      font-size: 25px !important;
+      line-height: 1.46 !important;
+    }
+
+    /* 底部提示條 */
+    .bottom-tip {
+      background: #f3ede2;
+      color: #44403c;
+      border: 1.5px solid #dfd3c0;
+      border-radius: 12px;
+      padding: 9px 18px;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .bottom-tip strong { color: var(--crimson); }
+
+    /* 成語雙欄補充頁（Slide 13） */
+    .idiom-pair-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .idiom-focus-card {
+      background: #fff;
+      border: 2.5px solid var(--crimson-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(159, 44, 44, 0.06);
+      cursor: pointer;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .idiom-focus-card.gold-theme {
+      border-color: var(--gold-border);
+      box-shadow: 0 8px 22px rgba(180, 83, 9, 0.06);
+    }
+    .idiom-focus-card.spotlight {
+      border-color: #d97706;
+      border-width: 3.5px;
+      background: #fffdf5;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18), 0 12px 28px rgba(180, 83, 9, 0.14);
+    }
+    .idiom-hero {
+      border-bottom: 2px dashed #f3e8e8;
+      padding-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .idiom-hero .zy-word-row { gap: 10px; }
+    .idiom-hero .zy-han { font-size: 42px; }
+    .idiom-hero .zy-syms { font-size: 14px; }
+    .idiom-hero .zy-tone { font-size: 16px; }
+    .idiom-source-line {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .idiom-def-box {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+    .idiom-box-label {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #fff;
+      background: var(--gold);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .idiom-box-label.crimson { background: var(--crimson); }
+    .idiom-box-label.indigo { background: var(--indigo); }
+    .idiom-box-label.teal { background: var(--teal); }
+    .idiom-def-text {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.42;
+    }
+    body.copy-mode .idiom-def-text {
+      font-size: 29px;
+      line-height: 1.5;
+    }
+    .idiom-origin-box {
+      background: #fffdf8;
+      border: 2px solid #f1e6d2;
+      border-radius: 14px;
+      padding: 11px 15px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.46;
+    }
+    .idiom-tip-mini {
+      background: var(--indigo-soft);
+      border: 1.5px solid var(--indigo-border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #312e81;
+      line-height: 1.4;
+    }
+
+    /* 底部教師操作列 */
+    .presenter-hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58px;
+      background: #1f1919;
+      border-top: 1px solid #3c3131;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 10px;
+      z-index: 100;
+      color: #f8fafc;
+    }
+    .hud-group { display: flex; align-items: center; gap: 8px; }
+    .hud-btn {
+      border: 1px solid #574545;
+      background: #332929;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .hud-btn:hover { background: #473838; }
+    .hud-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .hud-btn.primary { background: var(--crimson); border-color: #ef4444; }
+    .hud-btn.primary:hover { background: #7f1d1d; }
+    .hud-btn.active-toggle {
+      background: var(--teal);
+      border-color: #2dd4bf;
+      color: #fff;
+    }
+    .slide-select {
+      background: #140f0f;
+      color: #f8fafc;
+      border: 1px solid #574545;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      max-width: 280px;
+    }
+    .dots-bar { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: #5c4b4b;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s;
+    }
+    .dot-btn.active { width: 22px; border-radius: 999px; background: #fbbf24; }
+
+    @media (max-width: 1020px) {
+      .dots-bar { display: none; }
+      .hud-hide-sm { display: none; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 0; }
+      html, body { width: auto; height: auto; overflow: visible; background: #fff; }
+      .presenter-hud { display: none !important; }
+      .stage-viewport { position: static; display: block; padding: 0; overflow: visible; }
+      .deck-frame { width: auto; height: auto; transform: none !important; box-shadow: none; border-radius: 0; background: #fff; }
+      .slide { display: flex !important; width: 100vw; height: 100vh; page-break-after: always; break-after: page; animation: none !important; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-viewport" id="stage-viewport">
+    <div class="deck-frame" id="deck-frame">
+
+      <!-- Slide 1：封面與目錄 -->
+      <section class="slide cover-slide active" data-title="01｜封面與目錄">
+        <div class="cover-pill">🥣 國語第十一課｜課堂投影＆抄寫簡報</div>
+
+        <div class="cover-main">
+          <div>
+            <h1 class="cover-title">《<span>豆粥</span>婆婆》</h1>
+            <p class="cover-sub">15 個生字・33 個詞例解釋 × 成語補充</p>
+          </div>
+          <div class="cover-tip-box">
+            <div class="cover-tip-title">👩‍🏫 教師投影操作小技巧</div>
+            <ul class="cover-tip-list">
+              <li>・按 <strong>← / → / 空白鍵</strong> 切換頁次</li>
+              <li>・按 <strong>F</strong> 進入全螢幕投影</li>
+              <li>・按 <strong>C</strong> 切換「✏️ 抄寫專注模式」<br>　（隱藏例句，解釋字體自動放大）</li>
+              <li>・<strong>點選任一張詞卡</strong> 可亮起黃框聚焦</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cover-roadmap">
+          <button type="button" class="roadmap-card" onclick="goToSlide(1)">
+            <div class="roadmap-num">生字詞例（一）｜Slides 2–5</div>
+            <div class="roadmap-title">婆・頰・哀・陰・血</div>
+            <div class="roadmap-text">共 5 生字、14 詞例（老婆婆、臉頰、哀傷、陰謀、血管…）</div>
+          </button>
+          <button type="button" class="roadmap-card" onclick="goToSlide(5)">
+            <div class="roadmap-num">生字詞例（二）｜Slides 6–8</div>
+            <div class="roadmap-title">嘗・蓆・栗・蟹・橫・缸</div>
+            <div class="roadmap-text">共 6 生字、8 詞例（嘗鮮、涼蓆、炒栗子、螃蟹、蠻橫、米缸…）</div>
+          </button>
+          <button type="button" class="roadmap-card" onclick="goToSlide(8)">
+            <div class="roadmap-num">生字詞例（三）｜Slides 9–10</div>
+            <div class="roadmap-title">漆・黏</div>
+            <div class="roadmap-text">共 2 生字、6 詞例（漆黑、油漆、漆牆、黏土、黏貼、黏人）</div>
+          </button>
+          <button type="button" class="roadmap-card" onclick="goToSlide(10)">
+            <div class="roadmap-num">生字詞例（四）｜Slides 11–13</div>
+            <div class="roadmap-title">痛・拚＋成語補充</div>
+            <div class="roadmap-text">共 2 生字、5 詞例（牙痛、痛改前非、拚命、拚個你死我活＋成語出處）</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Slide 2：婆（3詞） -->
+      <section class="slide" data-title="02｜生字「婆」（3詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（一）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">2 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">婆</span> 詞例解釋（點選卡片可聚焦）</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-3">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">婆</span>
+                    <span class="book-sense">課本：年老的婦女</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本例詞＋重編本</span>
+                </div>
+                <div class="zy-inject" data-word="老婆婆" data-zy="ㄌㄠˇ ㄆㄛˊ ˙ㄆㄛ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  對年老婦女的稱呼。
+                  <span class="sub-note">（簡編本「婆」義項 1「年老的婦女。[例]老婆婆、老太婆」；此釋義出自教育部重編本。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>那位白髮蒼蒼的老婆婆每天早上都在公園散步。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">婆</span>
+                    <span class="book-sense">課本：稱妻子</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="老婆" data-zy="ㄌㄠˇ ㄆㄛˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">妻子。也指丈夫對妻子的親密稱呼。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>爸爸在結婚紀念日送了一束花給老婆。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">婆</span>
+                    <span class="book-sense">課本：稱祖母輩的女性</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本例詞＋重編本</span>
+                </div>
+                <div class="zy-inject" data-word="姨婆" data-zy="ㄧˊ ㄆㄛˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  <div><span class="sense-num">1.</span>稱外祖母、祖母的姊妹。</div>
+                  <div><span class="sense-num">2.</span>傳統婦女對丈夫姨母的稱呼。</div>
+                  <span class="sub-note">（簡編本「婆」義項 4「祖母輩。[例]外婆、姑婆、姨婆」；此釋義出自教育部重編本。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>過年時我們全家一起去向姨婆拜年。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 讀音留意：<strong>「老婆婆」</strong>的最後一個「婆」讀作輕聲（<strong>˙ㄆㄛ</strong>），「老婆」的「婆」讀作二聲（<strong>ㄆㄛˊ</strong>）。</div>
+        </div>
+      </section>
+
+      <!-- Slide 3：頰・哀（3詞） -->
+      <section class="slide" data-title="03｜生字「頰・哀」（3詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（一）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">3 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">頰・哀</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-3">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">頰</span>
+                    <span class="book-sense">課本：臉部兩旁顴骨以下的部分</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="臉頰" data-zy="ㄌㄧㄢˇ ㄐㄧㄚˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">臉的兩邊。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>她一提起傷心的往事，兩行熱淚頓時沿著臉頰流下來。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">哀</span>
+                    <span class="book-sense">課本：悲傷</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="哀傷" data-zy="ㄞ ㄕㄤ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">悲哀傷痛。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>在海外的他，得知祖母逝世的消息，不禁哀傷欲絕。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">哀</span>
+                    <span class="book-sense">課本：悼念</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="默哀" data-zy="ㄇㄛˋ ㄞ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">神情肅穆，對死難者表示沉痛的悼念。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>大家肅立默哀三分鐘。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 形近字留意：<strong>「哀」</strong>（哀傷）中間是「口」；<strong>「衰」</strong>（衰弱）中間多一橫；<strong>「衷」</strong>（衷心）中間是「中」。</div>
+        </div>
+      </section>
+
+      <!-- Slide 4：陰（4詞） -->
+      <section class="slide" data-title="04｜生字「陰」（4詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（一）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">4 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">陰</span> 詞例解釋（4 個常用義項）</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-2 rows-2">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">陰</span>
+                    <span class="book-sense">課本：昏暗的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="陰天" data-zy="ㄧㄣ ㄊㄧㄢ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">雲霧較重，不見陽光的天氣。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>根據氣象預測，今年的春節期間將都是陰天。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">陰</span>
+                    <span class="book-sense">課本：隱密的、不光明的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="陰謀" data-zy="ㄧㄣ ㄇㄡˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  <div><span class="sense-num">1.</span>有所企圖而暗中策劃不正當的計謀。</div>
+                  <div><span class="sense-num">2.</span>暗中謀劃。</div>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>他的陰謀被拆穿，並遭到同僚的競相指責。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">陰</span>
+                    <span class="book-sense">課本：日影。常用來指時間</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="光陰" data-zy="ㄍㄨㄤ ㄧㄣ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">時間。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>一寸光陰一寸金，寸金難買寸光陰。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">陰</span>
+                    <span class="book-sense">課本：奸詐</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="陰險" data-zy="ㄧㄣ ㄒㄧㄢˇ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">為人陰沉且奸險。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>陰險狡猾、陰險狠毒</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 「光陰」原本指陽光與日影的移動，所以後來常用「光陰似箭」「一寸光陰一寸金」來比喻<strong>時間</strong>！</div>
+        </div>
+      </section>
+
+      <!-- Slide 5：血（4詞） -->
+      <section class="slide" data-title="05｜生字「血」（4詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（一）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">5 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">血</span> 詞例解釋（4 個常用義項）</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-2 rows-2">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">血</span>
+                    <span class="book-sense">課本：動物體內的紅色液體</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="血管" data-zy="ㄒㄧㄝˇ ㄍㄨㄢˇ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">動物體內運輸血液的管道。有動脈、靜脈、微血管三種。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>腦部、心臟等重要器官的血管受損，將可能危及性命。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">血</span>
+                    <span class="book-sense">課本：有血緣關係的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="血統" data-zy="ㄒㄧㄝˇ ㄊㄨㄥˇ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">由血緣形成的親屬系統。凡屬於同一祖先者為同一血統。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>她是個混血兒，兼有美國和荷蘭的血統。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">血</span>
+                    <span class="book-sense">課本：勞力、精神</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="心血" data-zy="ㄒㄧㄣ ㄒㄧㄝˇ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">精神和氣力。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>費盡心血、心血結晶</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">血</span>
+                    <span class="book-sense">課本：紅色</span>
+                  </div>
+                  <span class="src-badge idiom-ref">重編本補充</span>
+                </div>
+                <div class="zy-inject" data-word="血紅" data-zy="ㄒㄧㄝˇ ㄏㄨㄥˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  像血一般鮮紅的顏色。
+                  <span class="sub-note">（簡編本未獨立收錄「血紅」；此釋義出自教育部重編本。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>她穿著一身血紅色的洋裝，十分搶眼。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 讀音注意：教育部《國語辭典簡編本》中，「血管」「血統」「心血」皆讀作 <strong>ㄒㄧㄝˇ</strong>。</div>
+        </div>
+      </section>
+
+      <!-- Slide 6：嘗・蓆（3詞） -->
+      <section class="slide" data-title="06｜生字「嘗・蓆」（3詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（二）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">6 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">嘗・蓆</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-3">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">嘗</span>
+                    <span class="book-sense">課本：以口辨別滋味</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本單字＋重編本</span>
+                </div>
+                <div class="zy-inject" data-word="嘗鮮" data-zy="ㄔㄤˊ ㄒㄧㄢ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  <div><span class="sense-num">1.</span>享用或品嘗新鮮美味的食物。</div>
+                  <div><span class="sense-num">2.</span>嘗試或享受新鮮的事物。</div>
+                  <span class="sub-note">（簡編本「嘗」義項 1「辨別滋味。通『嚐』」；此釋義出自教育部重編本。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>我剛學會做布丁，做了幾顆請朋友們嘗鮮。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">嘗</span>
+                    <span class="book-sense">課本：試探、試驗</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="嘗試" data-zy="ㄔㄤˊ ㄕˋ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">試一試、試驗。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>在還沒確定自己的志向前，不妨多方嘗試一下。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">蓆</span>
+                    <span class="book-sense">課本：用竹片、草莖等編成的墊子</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本例詞＋重編本</span>
+                </div>
+                <div class="zy-inject" data-word="涼蓆" data-zy="ㄌㄧㄤˊ ㄒㄧˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  供人坐臥納涼的竹蓆或草蓆。
+                  <span class="sub-note">（簡編本「蓆」：「用竹片、草莖等編成的墊子。通『席』。[例]草蓆、竹蓆、涼蓆」；此釋義出自重編本。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>他躺在涼蓆上，一副消遙自在的模樣。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 寫法留意：「<strong>嘗</strong>」通「嚐」；「<strong>蓆</strong>」是艸部（草蓆、涼蓆），「主席」「出席」則用「席」（巾部）。</div>
+        </div>
+      </section>
+
+      <!-- Slide 7：栗・蟹（2詞） -->
+      <section class="slide" data-title="07｜生字「栗・蟹」（2詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（二）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">7 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">栗・蟹</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-2">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">栗</span>
+                    <span class="book-sense">課本：植物名，果實為堅果稱「栗子」</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本子詞＋重編本</span>
+                </div>
+                <div class="zy-inject" data-word="炒栗子" data-zy="ㄔㄠˇ ㄌㄧˋ ˙ㄗ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  一種零食。將栗實放在拌糖的黑鐵砂中炒熟。也稱為「糖炒栗子」。
+                  <span class="sub-note">（簡編本未收「炒栗子」，收有「栗子」：栗樹的果實；此釋義出自教育部重編本。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>冬天街頭飄來陣陣炒栗子的香氣，令人垂涎。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">蟹</span>
+                    <span class="book-sense">課本：節足類兩棲動物，俗稱「螃蟹」</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="螃蟹" data-zy="ㄆㄤˊ ㄒㄧㄝˋ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">動物名。節肢動物門甲殼綱。全身滿布甲殼，足五對，最前一對呈鉗狀，橫行，眼有柄。種類繁多，可分為淡水生的河蟹以及海水生的海蟹二大類。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>當我們到達沼澤地時，發現滿地螃蟹橫行。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 形近字辨識：<strong>「栗」</strong>（ㄌㄧˋ，木部，指栗樹與果實「炒栗子」）vs <strong>「粟」</strong>（ㄙㄨˋ，米部，指小米）。</div>
+        </div>
+      </section>
+
+      <!-- Slide 8：橫・缸（3詞） -->
+      <section class="slide" data-title="08｜生字「橫・缸」（3詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（二）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">8 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">橫・缸</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-3">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">橫</span>
+                    <span class="book-sense">課本：粗暴猛烈、不講理的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="蠻橫" data-zy="ㄇㄢˊ ㄏㄥˋ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">不講道理。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>他的態度非常蠻橫，使得協調的工作無法繼續進行。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">橫</span>
+                    <span class="book-sense">課本：意外的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="橫禍" data-zy="ㄏㄥˋ ㄏㄨㄛˋ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">意外的災難、禍患。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>這真是天外飛來的橫禍。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">缸</span>
+                    <span class="book-sense">課本：圓形、寬口、腹大的容器</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本單字例詞</span>
+                </div>
+                <div class="zy-inject" data-word="米缸" data-zy="ㄇㄧˇ ㄍㄤ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  用來盛放、儲存白米的大缸。
+                  <span class="sub-note">（簡編本未獨立收錄詞條；「缸」義項 1「一種圓形、寬口、腹大、底小的容器。[例]米缸、水缸、魚缸」。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>媽媽打開米缸量了兩杯米，準備煮晚餐。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 多音字注意：「蠻<strong>橫</strong>」「<strong>橫</strong>禍」皆讀四聲 <strong>ㄏㄥˋ</strong>；表示左右方向（「<strong>橫</strong>線」「<strong>橫</strong>行」）則讀二聲 <strong>ㄏㄥˊ</strong>。</div>
+        </div>
+      </section>
+
+      <!-- Slide 9：漆（3詞） -->
+      <section class="slide" data-title="09｜生字「漆」（3詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（三）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">9 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">漆</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-3">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">漆</span>
+                    <span class="book-sense">課本：黑暗的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="漆黑" data-zy="ㄑㄧ ㄏㄟ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">形容非常黑暗，沒有亮光。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>停電後，房間裡一片漆黑，伸手不見五指。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">漆</span>
+                    <span class="book-sense">課本：用漆樹汁或其他樹脂製成的塗料</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="油漆" data-zy="ㄧㄡˊ ㄑㄧ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  <div><span class="sense-num">1.</span>用顏料加入油脂或樹脂製成的塗料，塗在器物表面，能保護器物，增加光澤。</div>
+                  <div><span class="sense-num">2.</span>塗上油漆塗料。</div>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>鐵門已經斑駁不堪，該上油漆了。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">漆</span>
+                    <span class="book-sense">課本：用漆塗刷</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本單字用法</span>
+                </div>
+                <div class="zy-inject" data-word="漆牆" data-zy="ㄑㄧ ㄑㄧㄤˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  用油漆塗刷牆壁。
+                  <span class="sub-note">（簡編本未獨立收錄詞條；「漆」義項 2「用漆塗刷。[例]他把這面牆漆成白色。」）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>爸爸趁著假日自己動手漆牆，讓客廳煥然一新。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 讀音注意：「<strong>漆黑</strong>」在教育部辭典的標準音讀作 <strong>ㄑㄧ ㄏㄟ</strong>（不要念成 ㄑㄩ ㄏㄟ）。</div>
+        </div>
+      </section>
+
+      <!-- Slide 10：黏（3詞） -->
+      <section class="slide" data-title="10｜生字「黏」（3詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（三）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">10 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">黏</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-3">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">黏</span>
+                    <span class="book-sense">課本：具有如膠水般附著性質的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="黏土" data-zy="ㄋㄧㄢˊ ㄊㄨˇ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">具塑性與黏性的土壤，由細粒的礦物所組成。依成分的不同，可用於燒製磚、瓦、陶瓷器，或其他工業製品。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>他常用黏土捏製一些小玩意兒，作為家中的擺設。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">黏</span>
+                    <span class="book-sense">課本：用膠水或漿糊塗抹物品，使相結合</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="黏貼" data-zy="ㄋㄧㄢˊ ㄊㄧㄝ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">用膠或漿糊等使東西貼合在一起。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>寄信時記得黏貼郵票。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">黏</span>
+                    <span class="book-sense">課本：煩擾糾纏</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="黏人" data-zy="ㄋㄧㄢˊ ㄖㄣˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">緊纏著人，不肯放鬆。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>這孩子真黏人！讓我走不開。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 部首與筆畫注意：「<strong>黏</strong>」是<strong>黍部</strong>，左邊下面是「氺」（水），不要寫成「米」！</div>
+        </div>
+      </section>
+
+      <!-- Slide 11：痛（3詞） -->
+      <section class="slide" data-title="11｜生字「痛」（3詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（四）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">11 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">痛</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-3">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">痛</span>
+                    <span class="book-sense">課本：身體因疾病或受傷引起的難受感覺</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本單字例詞</span>
+                </div>
+                <div class="zy-inject" data-word="牙痛" data-zy="ㄧㄚˊ ㄊㄨㄥˋ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  牙齒因疾病或受傷引起的疼痛。
+                  <span class="sub-note">（簡編本未獨立收錄詞條；「痛」義項 1「肉體因疾病或受傷而引起的難受感覺。[例]牙痛、頭痛、肚子痛」。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>他因為愛吃甜食又不愛刷牙，半夜牙痛得睡不著。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">痛</span>
+                    <span class="book-sense">課本：悲傷、苦楚</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="悲痛" data-zy="ㄅㄟ ㄊㄨㄥˋ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">傷心哀痛。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>噩耗傳來，讓她悲痛的號啕大哭。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">痛</span>
+                    <span class="book-sense">課本：盡情的、徹底的</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="痛改前非" data-zy="ㄊㄨㄥˋ ㄍㄞˇ ㄑㄧㄢˊ ㄈㄟ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  澈底改正以往的過錯。
+                  <span class="sub-note">（第 13 頁有「痛改前非」成語出處與用法解析！）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>三年的牢獄之苦使他痛改前非，重新做人。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 「痛」的三種意義：<strong>身體難受</strong>（牙痛）、<strong>心裡悲傷</strong>（悲痛）、<strong>澈底／盡情</strong>（痛改前非、痛快）。</div>
+        </div>
+      </section>
+
+      <!-- Slide 12：拚（2詞） -->
+      <section class="slide" data-title="12｜生字「拚」（2詞）">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker">📖 詞例解釋</span>
+            <span class="page-ref-pill">生字詞例（四）</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">12 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2"><span class="char-badge">拚</span> 詞例解釋</h2>
+        <div class="slide-body">
+          <div class="cards-grid cols-2">
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">拚</span>
+                    <span class="book-sense">課本：捨棄、豁出去</span>
+                  </div>
+                  <span class="src-badge concised">簡編本原詞條</span>
+                </div>
+                <div class="zy-inject" data-word="拚命" data-zy="ㄆㄢˋ ㄇㄧㄥˋ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">豁出性命，不計一切。</div>
+                <div class="wc-ex"><span class="ex-tag">例</span>他拚命衝進火場中，終於救出身陷火窟的孩子。</div>
+              </div>
+            </article>
+
+            <article class="word-card" onclick="toggleSpotlight(this)">
+              <div class="wc-head">
+                <div class="wc-meta-row">
+                  <div class="wc-meta-left">
+                    <span class="wc-char-tag">拚</span>
+                    <span class="book-sense">課本：爭鬥</span>
+                  </div>
+                  <span class="src-badge char-ref">簡編本例詞＋子詞</span>
+                </div>
+                <div class="zy-inject" data-word="拚個你死我活" data-zy="ㄆㄢˋ ˙ㄍㄜ ㄋㄧˇ ㄙˇ ㄨㄛˇ ㄏㄨㄛˊ"></div>
+              </div>
+              <div class="wc-body">
+                <div class="wc-def">
+                  豁出去與對手激烈爭鬥，非分出勝負不可。
+                  <span class="sub-note">（簡編本「拚」義項 2「爭鬥。[例]拚個你死我活。」＋「你死我活」：形容爭鬥得非常激烈。）</span>
+                </div>
+                <div class="wc-ex"><span class="ex-tag">例</span>這場拔河決賽雙方拚個你死我活，觀眾看得熱血沸騰。</div>
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 形音辨識（最常寫錯！）：<strong>「拚（手＋卞）」讀 ㄆㄢˋ</strong>（拚命、豁出去）；<strong>「拼（手＋并）」讀 ㄆㄧㄣ</strong>（拼圖、拼音）。</div>
+        </div>
+      </section>
+
+      <!-- Slide 13：成語焦點補充（痛改前非・你死我活） -->
+      <section class="slide" data-title="13｜成語焦點：痛改前非・你死我活">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker gold">🏮 成語焦點補充</span>
+            <span class="page-ref-pill">本課詞例成語出處</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">13 / 13</span>
+          </div>
+        </div>
+        <h2 class="slide-h2">本課成語焦點：詞義拆解與典籍出處</h2>
+        <div class="slide-body">
+          <div class="idiom-pair-grid">
+            <article class="idiom-focus-card" onclick="toggleSpotlight(this)">
+              <div class="idiom-hero">
+                <div class="zy-inject" data-word="痛改前非" data-zy="ㄊㄨㄥˋ ㄍㄞˇ ㄑㄧㄢˊ ㄈㄟ"></div>
+                <div class="idiom-source-line">✅ 教育部《國語辭典簡編本》／《成語典》收錄</div>
+              </div>
+              <div class="idiom-def-box">
+                <span class="idiom-box-label">簡編本解釋</span>
+                <div class="idiom-def-text">澈底改正以往的過錯。</div>
+              </div>
+              <div class="idiom-origin-box idiom-extra-row">
+                <span class="idiom-box-label crimson">拆字與典籍出處</span><br>
+                ・「<strong>痛</strong>」＝澈底、「<strong>改</strong>」＝改正、「<strong>前非</strong>」＝以前的過錯。<br>
+                ・見宋代《大宋宣和遺事》及清代小說《鏡花緣》：「只要痛改前非，一心向善，雲的顏色也就隨心變換。」（亦作「痛滌前非」）
+              </div>
+              <div class="idiom-tip-mini idiom-extra-row">
+                ✏️ <strong>近反義詞：</strong>近義詞「改過自新」「洗心革面」；反義詞「執迷不悟」「死不悔改」。
+              </div>
+            </article>
+
+            <article class="idiom-focus-card gold-theme" onclick="toggleSpotlight(this)">
+              <div class="idiom-hero">
+                <div class="zy-inject" data-word="你死我活" data-zy="ㄋㄧˇ ㄙˇ ㄨㄛˇ ㄏㄨㄛˊ"></div>
+                <div class="idiom-source-line">✅ 教育部《國語辭典簡編本》／《成語典》收錄（課本詞例：拚個你死我活）</div>
+              </div>
+              <div class="idiom-def-box">
+                <span class="idiom-box-label teal">簡編本解釋</span>
+                <div class="idiom-def-text">形容爭鬥得非常激烈。</div>
+              </div>
+              <div class="idiom-origin-box idiom-extra-row">
+                <span class="idiom-box-label crimson">出處場景</span><br>
+                ・出自元代雜劇《度柳翠》及古典小說《水滸傳》第四九回，描寫雙方劍拔弩張、互不相讓的對峙畫面：「既是伯伯不肯，我們今日先和伯伯拼個你死我活！」
+              </div>
+              <div class="idiom-tip-mini idiom-extra-row">
+                ✏️ <strong>寫作提醒：</strong>用來形容比賽或衝突極為激烈（如「雙方拚個你死我活」），注意「拚」要寫作「手＋卞」（ㄆㄢˋ）。
+              </div>
+            </article>
+          </div>
+          <div class="bottom-tip">💡 課堂總結：回第 1 頁封面可快速切換複習全課 15 生字、33 詞例！</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 底部教師操作列 -->
+  <nav class="presenter-hud" aria-label="簡報投影控制列">
+    <div class="hud-group">
+      <button type="button" class="hud-btn" id="btn-prev" onclick="prevSlide()">◀ 上一頁</button>
+      <select class="slide-select" id="slide-select" aria-label="快速切換投影片" onchange="goToSlide(Number(this.value))"></select>
+      <button type="button" class="hud-btn primary" id="btn-next" onclick="nextSlide()">下一頁 ▶</button>
+    </div>
+
+    <div class="dots-bar" id="dots-bar"></div>
+
+    <div class="hud-group">
+      <button type="button" class="hud-btn" id="btn-copy-mode" onclick="toggleCopyMode()">✏️ 抄寫模式 (C)</button>
+      <button type="button" class="hud-btn hud-hide-sm" onclick="clearSpotlights()">🧹 清除黃框</button>
+      <button type="button" class="hud-btn" onclick="toggleFullscreen()">🖥️ 全螢幕 (F)</button>
+      <button type="button" class="hud-btn hud-hide-sm" onclick="window.print()">🖨️ 列印 / PDF</button>
+    </div>
+  </nav>
+
+  <script>
+    const deckFrame = document.getElementById("deck-frame");
+    const stageViewport = document.getElementById("stage-viewport");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const slideSelect = document.getElementById("slide-select");
+    const dotsBar = document.getElementById("dots-bar");
+    let currentSlide = 0;
+
+    function fitDeckToViewport() {
+      const vw = Math.max(320, stageViewport.clientWidth - 20);
+      const vh = Math.max(240, stageViewport.clientHeight - 16);
+      const scale = Math.min(vw / 1280, vh / 720);
+      deckFrame.style.transform = `scale(${scale})`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderVerticalZhuyinWord(word, zhuyinStr) {
+      const chars = Array.from(String(word || ""));
+      const syllables = String(zhuyinStr || "").trim().split(/\s+/).filter(Boolean);
+      let sylIdx = 0;
+      const parts = chars.map((ch) => {
+        if (/[！!？?，,。.、—\-]/.test(ch)) {
+          return `<span class="zy-punct">${escapeHtml(ch)}</span>`;
+        }
+        const syl = syllables[sylIdx++] || "";
+        if (!syl) return `<span class="zy-han">${escapeHtml(ch)}</span>`;
+        const isDot = syl.includes("˙");
+        const toneMatch = syl.match(/[ˊˇˋ]/);
+        const tone = toneMatch ? toneMatch[0] : "";
+        const syms = Array.from(syl.replace(/[ˊˇˋ˙]/g, ""));
+        return `
+          <span class="zy-pair">
+            <span class="zy-han">${escapeHtml(ch)}</span>
+            <span class="zy-bopo${isDot ? " has-dot" : ""}">
+              ${isDot ? `<span class="zy-dot">˙</span>` : ""}
+              <span class="zy-syms">${syms.map((s) => `<span>${escapeHtml(s)}</span>`).join("")}</span>
+              ${tone ? `<span class="zy-tone">${escapeHtml(tone)}</span>` : ""}
+            </span>
+          </span>
+        `;
+      });
+      const extraClass = chars.length >= 6 ? " long-6" : "";
+      return `<div class="zy-word-row${extraClass}">${parts.join("")}</div>`;
+    }
+
+    function initZhuyinWords() {
+      document.querySelectorAll(".zy-inject").forEach((el) => {
+        el.innerHTML = renderVerticalZhuyinWord(el.dataset.word, el.dataset.zy);
+      });
+    }
+
+    function initControls() {
+      slideSelect.innerHTML = slides
+        .map((s, idx) => `<option value="${idx}">${escapeHtml(s.dataset.title || `第 ${idx + 1} 頁`)}</option>`)
+        .join("");
+      dotsBar.innerHTML = slides
+        .map((_, idx) => `<button type="button" class="dot-btn" aria-label="第 ${idx + 1} 頁" onclick="goToSlide(${idx})"></button>`)
+        .join("");
+    }
+
+    function goToSlide(index) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      currentSlide = clamped;
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === clamped));
+      slideSelect.value = String(clamped);
+      dotsBar.querySelectorAll(".dot-btn").forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === clamped);
+      });
+      document.getElementById("btn-prev").disabled = clamped === 0;
+      document.getElementById("btn-next").disabled = clamped === slides.length - 1;
+      if (window.location.hash !== `#s${clamped + 1}`) {
+        history.replaceState(null, "", `#s${clamped + 1}`);
+      }
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function toggleCopyMode() {
+      const active = document.body.classList.toggle("copy-mode");
+      const btn = document.getElementById("btn-copy-mode");
+      btn.classList.toggle("active-toggle", active);
+      btn.textContent = active ? "📖 顯示完整 (C)" : "✏️ 抄寫模式 (C)";
+    }
+
+    function toggleSpotlight(cardEl) {
+      const wasLit = cardEl.classList.contains("spotlight");
+      const slideEl = cardEl.closest(".slide");
+      if (slideEl) {
+        slideEl.querySelectorAll(".word-card.spotlight, .idiom-focus-card.spotlight").forEach((el) => el.classList.remove("spotlight"));
+      }
+      if (!wasLit) cardEl.classList.add("spotlight");
+    }
+
+    function clearSpotlights() {
+      document.querySelectorAll(".word-card.spotlight, .idiom-focus-card.spotlight").forEach((el) => el.classList.remove("spotlight"));
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " " || e.key === "ArrowDown") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "ArrowUp") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === "c" || e.key === "C") {
+        e.preventDefault();
+        toggleCopyMode();
+      } else if (e.key === "Escape") {
+        clearSpotlights();
+      }
+    });
+
+    let touchStartX = null;
+    stageViewport.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches?.[0]?.clientX ?? null;
+    }, { passive: true });
+    stageViewport.addEventListener("touchend", (e) => {
+      if (touchStartX === null) return;
+      const dx = (e.changedTouches?.[0]?.clientX ?? touchStartX) - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 60) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", fitDeckToViewport);
+    window.addEventListener("DOMContentLoaded", () => {
+      initZhuyinWords();
+      initControls();
+      fitDeckToViewport();
+      const hashMatch = window.location.hash.match(/^#s(\d+)$/);
+      const initialIdx = hashMatch ? Number(hashMatch[1]) - 1 : 0;
+      goToSlide(initialIdx);
+    });
+  </script>
+</body>
+</html>
