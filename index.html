@@ -711,6 +711,127 @@
       line-height: 1.4;
     }
 
+    /* 成語詳細＋故事頁（Slides 14–15） */
+    .idiom-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: 20px;
+    }
+    .idiom-left {
+      background: #fff;
+      border: 2.5px solid var(--crimson-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(159, 44, 44, 0.06);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .idiom-sent-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .idiom-right {
+      background: #fff;
+      border: 2.5px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(180, 83, 9, 0.06);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .story-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px dashed #f5ebd6;
+      padding-bottom: 10px;
+    }
+    .story-title {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .story-origin-tag {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #f5f0e8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .story-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+    .story-step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: #fffdf8;
+      border: 2px solid #f1e6d2;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .story-step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .story-step-head {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .story-step-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+    .story-moral {
+      background: var(--teal-soft);
+      border: 2px solid var(--teal-border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #134e4a;
+      line-height: 1.4;
+    }
+
     /* 底部教師操作列 */
     .presenter-hud {
       position: fixed;
@@ -805,7 +926,7 @@
         <div class="cover-main">
           <div>
             <h1 class="cover-title">《<span>豆粥</span>婆婆》</h1>
-            <p class="cover-sub">15 個生字・33 個詞例解釋 × 成語補充</p>
+            <p class="cover-sub">15 個生字・33 個詞例解釋 × 4 則成語補充</p>
           </div>
           <div class="cover-tip-box">
             <div class="cover-tip-title">👩‍🏫 教師投影操作小技巧</div>
@@ -835,9 +956,9 @@
             <div class="roadmap-text">共 2 生字、6 詞例（漆黑、油漆、漆牆、黏土、黏貼、黏人）</div>
           </button>
           <button type="button" class="roadmap-card" onclick="goToSlide(10)">
-            <div class="roadmap-num">生字詞例（四）｜Slides 11–13</div>
-            <div class="roadmap-title">痛・拚＋成語補充</div>
-            <div class="roadmap-text">共 2 生字、5 詞例（牙痛、痛改前非、拚命、拚個你死我活＋成語出處）</div>
+            <div class="roadmap-num">生字詞例（四）｜Slides 11–15</div>
+            <div class="roadmap-title">痛・拚＋成語故事</div>
+            <div class="roadmap-text">共 2 生字、5 詞例（牙痛、痛改前非、拚命＋痛定思痛、陽奉陰違）</div>
           </button>
         </div>
       </section>
@@ -851,7 +972,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">2 / 13</span>
+            <span class="slide-page-badge">2 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">婆</span> 詞例解釋（點選卡片可聚焦）</h2>
@@ -928,7 +1049,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">3 / 13</span>
+            <span class="slide-page-badge">3 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">頰・哀</span> 詞例解釋</h2>
@@ -998,7 +1119,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">4 / 13</span>
+            <span class="slide-page-badge">4 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">陰</span> 詞例解釋（4 個常用義項）</h2>
@@ -1088,7 +1209,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">5 / 13</span>
+            <span class="slide-page-badge">5 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">血</span> 詞例解釋（4 個常用義項）</h2>
@@ -1178,7 +1299,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">6 / 13</span>
+            <span class="slide-page-badge">6 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">嘗・蓆</span> 詞例解釋</h2>
@@ -1255,7 +1376,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">7 / 13</span>
+            <span class="slide-page-badge">7 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">栗・蟹</span> 詞例解釋</h2>
@@ -1311,7 +1432,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">8 / 13</span>
+            <span class="slide-page-badge">8 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">橫・缸</span> 詞例解釋</h2>
@@ -1384,7 +1505,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">9 / 13</span>
+            <span class="slide-page-badge">9 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">漆</span> 詞例解釋</h2>
@@ -1460,7 +1581,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">10 / 13</span>
+            <span class="slide-page-badge">10 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">黏</span> 詞例解釋</h2>
@@ -1530,7 +1651,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">11 / 13</span>
+            <span class="slide-page-badge">11 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">痛</span> 詞例解釋</h2>
@@ -1606,7 +1727,7 @@
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">12 / 13</span>
+            <span class="slide-page-badge">12 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2"><span class="char-badge">拚</span> 詞例解釋</h2>
@@ -1657,12 +1778,12 @@
       <section class="slide" data-title="13｜成語焦點：痛改前非・你死我活">
         <div class="slide-top">
           <div class="top-left">
-            <span class="slide-kicker gold">🏮 成語焦點補充</span>
+            <span class="slide-kicker gold">🏮 成語焦點補充 ①</span>
             <span class="page-ref-pill">本課詞例成語出處</span>
           </div>
           <div class="top-right">
             <span class="mode-pill">✏️ 抄寫專注模式</span>
-            <span class="slide-page-badge">13 / 13</span>
+            <span class="slide-page-badge">13 / 15</span>
           </div>
         </div>
         <h2 class="slide-h2">本課成語焦點：詞義拆解與典籍出處</h2>
@@ -1705,7 +1826,139 @@
               </div>
             </article>
           </div>
-          <div class="bottom-tip">💡 課堂總結：回第 1 頁封面可快速切換複習全課 15 生字、33 詞例！</div>
+          <div class="bottom-tip" style="cursor:pointer;" onclick="goToSlide(13)">💡 接著看第 14–15 頁成語故事：點我前往<strong>「痛定思痛」「陽奉陰違」</strong>➔</div>
+        </div>
+      </section>
+
+      <!-- Slide 14：成語故事 痛定思痛 -->
+      <section class="slide" data-title="14｜成語故事：痛定思痛">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker gold">🏮 成語故事補充 ②</span>
+            <span class="page-ref-pill">生字「痛」</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">14 / 15</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="idiom-layout">
+            <div class="idiom-left">
+              <div class="idiom-hero">
+                <div class="zy-inject" data-word="痛定思痛" data-zy="ㄊㄨㄥˋ ㄉㄧㄥˋ ㄙ ㄊㄨㄥˋ"></div>
+                <div class="idiom-source-line">✅ 教育部《國語辭典簡編本》／《成語典》收錄</div>
+              </div>
+              <div class="idiom-def-box">
+                <span class="idiom-box-label">簡編本解釋</span>
+                <div class="idiom-def-text">指事後追憶以前所經歷的痛苦。含有記取教訓、警惕未來的意思。</div>
+              </div>
+              <div class="idiom-sent-box idiom-extra-row">
+                <span class="idiom-box-label crimson">簡編本例句</span><br>
+                經過落榜的打擊，使他<strong>痛定思痛</strong>，決心收起玩心努力用功。
+              </div>
+              <div class="idiom-tip-mini idiom-extra-row">
+                ✏️ <strong>反義詞：</strong>「至死不悟」「重蹈覆轍」
+              </div>
+            </div>
+
+            <div class="idiom-right">
+              <div class="story-header">
+                <span class="story-title">📖 成語由來：韓愈追憶辛酸歲月</span>
+                <span class="story-origin-tag">典出 唐．韓愈〈與李翱書〉</span>
+              </div>
+              <div class="story-steps">
+                <div class="story-step">
+                  <div class="story-step-num">1</div>
+                  <div>
+                    <div class="story-step-head">苦讀成才卻屢遭貶官</div>
+                    <div class="story-step-text">唐代大文學家<strong>韓愈</strong>從小孤苦，由兄嫂撫養長大，靠努力讀書當上官員，但個性正直敢言，多次被貶謫。</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">2</div>
+                  <div>
+                    <div class="story-step-head">京城八九年求人度日</div>
+                    <div class="story-step-text">他在寫給弟子<strong>李翱</strong>的信中回憶，當年留在京城八、九年沒有收入，只能四處求人幫忙才能過活，內心留下很深的創傷。</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">3</div>
+                  <div>
+                    <div class="story-step-head">事後回想更覺心痛</div>
+                    <div class="story-step-text">事情過去後再回想當時的痛苦，仍難過得不知如何自處；後來「<strong>痛定思痛</strong>」就用來比喻吸取慘痛教訓、警惕未來。</div>
+                  </div>
+                </div>
+              </div>
+              <div class="story-moral">💡 拆字秒懂：「痛定」＝痛苦平息後；「思痛」＝回想當初的痛苦，提醒自己不要再犯同樣的錯！</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 15：成語故事 陽奉陰違 -->
+      <section class="slide" data-title="15｜成語故事：陽奉陰違">
+        <div class="slide-top">
+          <div class="top-left">
+            <span class="slide-kicker gold">🏮 成語故事補充 ③</span>
+            <span class="page-ref-pill">生字「陰」</span>
+          </div>
+          <div class="top-right">
+            <span class="mode-pill">✏️ 抄寫專注模式</span>
+            <span class="slide-page-badge">15 / 15</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="idiom-layout">
+            <div class="idiom-left">
+              <div class="idiom-hero">
+                <div class="zy-inject" data-word="陽奉陰違" data-zy="ㄧㄤˊ ㄈㄥˋ ㄧㄣ ㄨㄟˊ"></div>
+                <div class="idiom-source-line">✅ 教育部《國語辭典簡編本》／《成語典》收錄</div>
+              </div>
+              <div class="idiom-def-box">
+                <span class="idiom-box-label teal">簡編本解釋</span>
+                <div class="idiom-def-text">表面上裝做遵守奉行，私底下卻違反而不照辦。</div>
+              </div>
+              <div class="idiom-sent-box idiom-extra-row">
+                <span class="idiom-box-label crimson">簡編本例句</span><br>
+                對師長所交代的任務必須切實執行，不可<strong>陽奉陰違</strong>。
+              </div>
+              <div class="idiom-tip-mini idiom-extra-row">
+                ✏️ <strong>近反義與辨析：</strong>近義詞「口是心非」「言行不一」；反義詞「表裡如一」「言行一致」（「陽奉陰違」偏重下對上做事前後不一）。
+              </div>
+            </div>
+
+            <div class="idiom-right">
+              <div class="story-header">
+                <span class="story-title">📖 成語由來：范景文整頓吏治</span>
+                <span class="story-origin-tag">語出 明．范景文〈革大戶行召募疏〉</span>
+              </div>
+              <div class="story-steps">
+                <div class="story-step">
+                  <div class="story-step-num">1</div>
+                  <div>
+                    <div class="story-step-head">官場積弊、百姓受苦</div>
+                    <div class="story-step-text">明朝官員<strong>范景文</strong>上疏改革，指出當時官府差役常被不良小吏操控，造成官富民貧、百姓苦不堪言。</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">2</div>
+                  <div>
+                    <div class="story-step-head">提案改制、嚴防勾結</div>
+                    <div class="story-step-text">他建議所有差役與收支都由官員親自負責，帳目清清楚楚；唯一不開心的，就是原本藉機撈油水的小吏。</div>
+                  </div>
+                </div>
+                <div class="story-step">
+                  <div class="story-step-num">3</div>
+                  <div>
+                    <div class="story-step-head">嚴懲「表面聽話、暗中違法」</div>
+                    <div class="story-step-text">范景文強調，若有官員和小吏私下勾結，對朝廷法令「<strong>陽奉陰違</strong>」，就應立刻彈劾處分，這句成語因此流傳下來。</div>
+                  </div>
+                </div>
+              </div>
+              <div class="story-moral">💡 拆字秒懂：「陽」＝表面上；「奉」＝遵守奉行；「陰」＝暗地裡；「違」＝違背不照辦！</div>
+            </div>
+          </div>
         </div>
       </section>
 
